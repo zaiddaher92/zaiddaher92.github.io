@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate">
 <meta name="theme-color" content="#1e3925">
 <title>بيتي دلي عباس</title>
 <meta name="description" content="أطباء وصيدليات ومختبرات دلي عباس وأرقامهم بمكان واحد.">
@@ -68,7 +69,6 @@ h3.grp{font-size:1.08rem;margin:24px 2px 10px}
 .call svg{width:28px;height:28px;flex:none;fill:currentColor;stroke:none}
 .wa{background:var(--sf);color:var(--call);border:2.500px solid var(--call)}.wa svg{fill:none;stroke:currentColor}@media(prefers-color-scheme:dark){.wa{color:var(--ink)}}
 .num{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-variant-numeric:tabular-nums}
-.more{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:18px;background:var(--sf2);font-weight:700}
 .place{max-width:680px}
 .place .top{border-radius:28px 28px 28px 8px;color:#fff;padding:22px 20px;margin-top:14px;display:grid;gap:12px}
 .place .top .ic{width:72px;height:72px;background:rgba(255,255,255,.2)}.place .top .ic svg{width:44px;height:44px}
@@ -78,6 +78,7 @@ h3.grp{font-size:1.08rem;margin:24px 2px 10px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .two>*{border:0;min-height:62px;border-radius:20px;background:var(--sf2);font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 10px;text-align:center;line-height:1.35}
 .two svg{width:26px;height:26px;flex:none}
+.card .two{gap:10px}.card .two>*{min-height:56px;padding:6px 8px;font-size:.98rem}@media(max-width:340px){.card .two{grid-template-columns:minmax(0,1fr)}}
 .nonum{background:var(--sf2);border-radius:20px;padding:16px;font-weight:700}.nonum small{display:block;font-weight:400;font-size:.92rem}
 .row{display:flex;gap:14px;align-items:flex-start;background:var(--sf);border:1.5px solid var(--line);border-radius:22px;padding:14px;margin-top:12px}
 .row>svg{width:32px;height:32px;color:var(--or);flex:none;margin-top:2px}
@@ -206,6 +207,7 @@ cap:'<path d="M2 9.500 12 5l10 4.500L12 14z"/><path d="M6 11.500V16c3 2.500 9 2.
 user:'<circle cx="12" cy="7.500" r="4"/><path d="M4 21c0-5 3.500-8 8-8s8 3 8 8"/>',
 copy:'<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 8V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h2"/>',
 chat:'<path d="M12 3a9 9 0 0 0-7.700 13.600L3 21l4.500-1.200A9 9 0 1 0 12 3z"/><path d="M8.500 11h7M8.500 14.500h4.500"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.500v.1"/>',
 send:'<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>',
 back:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
 const C={
@@ -257,7 +259,9 @@ $('kinds').innerHTML=KINDS.filter(k=>of(k).length).map(k=>`<a href="#${k}"><span
 
 // مكان ما عدنا عنه غير الاسم: ما نفتحله صفحة فارغة
 const has=p=>p.p.length||p.a||p.h||p.w||p.q||p.v.length;
-const card=p=>`<article class="card"><a${has(p)?` href="#${p.id}"`:''}><span class="ic" style="background:${kind(p).c}">${svg(kind(p).i)}</span><span><h4>${esc(p.n)}</h4><p>${esc(p.s)}</p>${p.a?`<p>${esc(p.a)}</p>`:''}</span></a>${p.p[0]?`<a class="call" href="tel:${p.p[0]}">${svg('phone')}<span>اتصال</span>${num(p.p[0])}</a>`:has(p)?`<a class="more" href="#${p.id}">شوف المعلومات</a>`:''}</article>`;
+// الرسالة اللي توصل للصديق: الاسم والرقم ورابط صفحة المكان
+const share=p=>`<a href="https://wa.me/?text=${encodeURIComponent([p.n,p.s,p.a,p.h&&'الدوام: '+p.h,...p.p,'','بيتي دلي عباس',location.href.split('#')[0]+'#'+p.id].filter((x,i,a)=>x||(x===''&&i>=a.length-3)).join('\n'))}" target="_blank" rel="noopener">${svg('send')}<span>أرسل لصديق</span></a>`;
+const card=p=>`<article class="card"><a${has(p)?` href="#${p.id}"`:''}><span class="ic" style="background:${kind(p).c}">${svg(kind(p).i)}</span><span><h4>${esc(p.n)}</h4><p>${esc(p.s)}</p>${p.a?`<p>${esc(p.a)}</p>`:''}</span></a>${p.p[0]?`<a class="call" href="tel:${p.p[0]}">${svg('phone')}<span>اتصال</span>${num(p.p[0])}</a>`:''}${has(p)?`<div class="two"><a href="#${p.id}">${svg('info')}<span>المعلومات</span></a>${share(p)}</div>`:''}</article>`;
 const groups=a=>{const y=a.filter(p=>p.p.length),n=a.filter(p=>!p.p.length);
 return (y.length?`<h3 class="grp">تكدرون تتصلون بيهم</h3><div class="list">${y.map(card).join('')}</div>`:'')+(n.length?`<h3 class="grp">بعد ما عدنا رقمهم</h3><div class="list">${n.map(card).join('')}</div>`:'')};
 const back=(h,t)=>`<a class="back" href="#${h}">${svg('back')}${t}</a>`;
@@ -268,9 +272,8 @@ const pos={};let cur='home';
 function list(k){const c=C[k],a=of(k).slice().sort((x,y)=>(kind(y)===c)-(kind(x)===c));
 return back('home','رجوع')+`<div class="ttl"><span class="ic" style="background:${c.c}">${svg(c.i)}</span><h1>${c.t||c.n}</h1></div>`+groups(a)}
 function place(p){const c=kind(p);
-const msg=[p.n,p.s,p.a,...p.p,'من بيتي دلي عباس'].filter(Boolean).join('\n');
 return `<div class="place">${back(last,'رجوع')}<div class="top" style="background:${c.c}"><span class="ic">${svg(c.i)}</span><div><h1>${esc(p.n)}</h1><p>${esc(p.s)}</p></div></div>
-<div class="acts">${p.p.length?p.p.map(x=>`<a class="call" href="tel:${x}">${svg('phone')}<span>اتصال</span>${num(x)}</a>`).join('')+(p.wa&&p.p[0]?`<a class="call wa" href="https://wa.me/964${p.p[0].slice(1)}" target="_blank" rel="noopener">${svg('chat')}<span>واتساب</span></a>`:'')+`<div class="two"><button data-copy="${p.p[0]}">${svg('copy')}<span>انسخ الرقم</span></button><a href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${svg('send')}<span>دزّه لغيرك</span></a></div>`:`<div class="nonum">بعد ما عدنا رقم الهاتف<small>نضيفه أول ما نحصله.</small></div>`}</div>
+<div class="acts">${p.p.length?p.p.map(x=>`<a class="call" href="tel:${x}">${svg('phone')}<span>اتصال</span>${num(x)}</a>`).join('')+(p.wa&&p.p[0]?`<a class="call wa" href="https://wa.me/964${p.p[0].slice(1)}" target="_blank" rel="noopener">${svg('chat')}<span>واتساب</span></a>`:'')+`<div class="two"><button data-copy="${p.p[0]}">${svg('copy')}<span>انسخ الرقم</span></button>${share(p)}</div>`:`<div class="nonum">بعد ما عدنا رقم الهاتف<small>نضيفه أول ما نحصله.</small></div>`}</div>
 ${row('pin','المكان',p.a&&`<b>${esc(p.a)}</b>`)}${row('clock','الدوام',p.h&&`<b>${esc(p.h)}</b>`)}${row('user','المسؤول',p.w&&`<b>${esc(p.w)}</b>`)}${row('list','شنو عدهم',p.v.length&&`<ul>${p.v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)}${row('cap','الشهادة',p.q&&`<b>${esc(p.q)}</b>`)}
 ${p.p.length?'<div class="tip"><b>اتصلوا قبل لا تروحون</b>حتى تتأكدون من الدوام والمكان.</div>':''}</div>`}
 
