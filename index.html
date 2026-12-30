@@ -227,7 +227,7 @@ eyes:{n:'عيون',i:'eyes',c:'#0b4a35'},
 surgery:{n:'جراحة عامة',i:'surgery',c:'#0b4a35'},
 family:{n:'طب عام وأسرة',i:'family',c:'#0b4a35'},
 food:{n:'تغذية ووزن',i:'food',c:'#0b4a35'}};
-const MAIN=['doctors','pharmacy','lab','nursing'],KINDS=Object.keys(C).filter(k=>!MAIN.includes(k));
+const MAIN=['lab','nursing','doctors','pharmacy'],KINDS=Object.keys(C).filter(k=>!MAIN.includes(k));
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const svg=(n,k)=>`<svg viewBox="0 0 24 24" aria-hidden="true"${k?` class="${k}"`:''}>${I[n]}</svg>`;
