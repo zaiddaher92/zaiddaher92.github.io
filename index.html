@@ -277,17 +277,26 @@ return `<div class="place">${back(last,'رجوع')}<div class="top" style="backg
 ${row('pin','المكان',p.a&&`<b>${esc(p.a)}</b>`)}${row('clock','الدوام',p.h&&`<b>${esc(p.h)}</b>`)}${row('user','المسؤول',p.w&&`<b>${esc(p.w)}</b>`)}${row('list','شنو عدهم',p.v.length&&`<ul>${p.v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)}${row('cap','الشهادة',p.q&&`<b>${esc(p.q)}</b>`)}
 ${p.p.length?'<div class="tip"><b>اتصلوا قبل لا تروحون</b>حتى تتأكدون من الدوام والمكان.</div>':''}</div>`}
 
+// العداد: يا مكان انفتح، ويا مكان انضغط عنده اتصال أو واتساب. بدون أي معلومة عن الزائر
+const wait=[];
+const gc=v=>{try{window.goatcounter.count(v)}catch(x){}};
+const hit=(k,p)=>{const v={path:k+': '+p.n,title:p.s,event:true};window.goatcounter&&window.goatcounter.count?gc(v):wait.push(v)};
+addEventListener('load',()=>wait.splice(0).forEach(gc)); // العداد يوصل بعد الصفحة
+
 function show(restore){
 let h=location.hash.slice(1)||'home';const p=DATA.find(x=>x.id===h);
 if(!p&&!C[h])h='home';
 $('home').hidden=$('hero').hidden=h!=='home';$('view').hidden=h==='home';
 if(p)$('view').innerHTML=place(p);else{last=h;if(h!=='home')$('view').innerHTML=list(h)}
+if(p&&cur!==h)hit('فتح',p);
 cur=h;scrollTo(0,restore&&pos[h]||0)}
 let fwd=false;
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');
 if(a){pos[cur]=scrollY;fwd=!a.classList.contains('back');
 if(!fwd){e.preventDefault();location.replace(a.hash)} // حتى زر الرجوع مال الموبايل ما يرجّع لنفس المكان
 }
+const t=e.target.closest('a[href^="tel:"],a[href^="https://wa.me/964"]');
+if(t){const d=t.closest('.card'),i=d?d.querySelector('a').hash.slice(1):cur,p=DATA.find(x=>x.id===i);if(p)hit(t.protocol==='tel:'?'اتصال':'واتساب',p)}
 const b=e.target.closest('[data-copy]');
 if(b){const s=b.querySelector('span'),ok=()=>{s.textContent='انتسخ الرقم';setTimeout(()=>s.textContent='انسخ الرقم',2500)},no=()=>s.textContent=b.dataset.copy;
 try{navigator.clipboard.writeText(b.dataset.copy).then(ok,no)}catch(x){no()}}});
