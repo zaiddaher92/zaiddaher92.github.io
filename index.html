@@ -23,9 +23,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Kufam:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* ألوان عادية بدون light-dark() حتى يشتغل على الموبايلات القديمة */
-:root{color-scheme:light;--call:#ff8a1f;--cream:#fff4dc;--dark:#2b1500;--bg:#fffaf0;--sf:#fff;--sf2:#fbeed3;--ink:#0b3627;--mute:#4f6559;--line:#ecdfc3;--green:#0b4a35;--tile:#0b4a35;--or:#b9540c;--tip:#ffe3bd}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#062a1e;--sf:#0c3a2a;--sf2:#14503b;--ink:#fff4dc;--mute:#b5cbbd;--line:#1c5a44;--green:#0b4a35;--tile:#14644a;--or:#ffa24d;--tip:#14503b}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#062a1e;--sf:#0c3a2a;--sf2:#14503b;--ink:#fff4dc;--mute:#b5cbbd;--line:#1c5a44;--green:#0b4a35;--tile:#14644a;--or:#ffa24d;--tip:#14503b}
+:root{color-scheme:light;--call:#ff8a1f;--tel:#16803a;--telink:#fff;--cream:#fff4dc;--dark:#2b1500;--bg:#fffaf0;--sf:#fff;--sf2:#fbeed3;--ink:#0b3627;--mute:#4f6559;--line:#ecdfc3;--green:#0b4a35;--tile:#0b4a35;--or:#b9540c;--tip:#ffe3bd}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--tel:#4fc466;--telink:#06220f;--bg:#062a1e;--sf:#0c3a2a;--sf2:#14503b;--ink:#fff4dc;--mute:#b5cbbd;--line:#1c5a44;--green:#0b4a35;--tile:#14644a;--or:#ffa24d;--tip:#14503b}}
+:root[data-theme=dark]{color-scheme:dark;--tel:#4fc466;--telink:#06220f;--bg:#062a1e;--sf:#0c3a2a;--sf2:#14503b;--ink:#fff4dc;--mute:#b5cbbd;--line:#1c5a44;--green:#0b4a35;--tile:#14644a;--or:#ffa24d;--tip:#14503b}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{font-size:18px}html.big{font-size:22px}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 "IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,sans-serif;overflow-x:hidden}
@@ -69,7 +69,7 @@ h3.grp{font-size:1.08rem;margin:24px 2px 10px}
 .card .ic{width:44px;height:44px;border-radius:14px}.card .ic svg{width:26px;height:26px}
 .card h4{margin:0;font-size:1.08rem;line-height:1.35}
 .card p{color:var(--mute);line-height:1.4;font-size:.85rem}
-.call{display:flex;align-items:center;justify-content:center;gap:12px;min-height:64px;border-radius:16px;background:var(--call);color:var(--dark);font-weight:700;font-size:1.15rem;padding:8px 14px;flex-wrap:wrap;column-gap:12px;row-gap:0}
+.call{display:flex;align-items:center;justify-content:center;gap:12px;min-height:64px;border-radius:16px;background:var(--tel);color:var(--telink);font-weight:700;font-size:1.15rem;padding:8px 14px;flex-wrap:wrap;column-gap:12px;row-gap:0}
 .call svg{width:28px;height:28px;flex:none;fill:currentColor;stroke:none}
 .wa{background:var(--sf);color:var(--ink);border:2.500px solid var(--call)}.wa svg{fill:none;stroke:currentColor}
 .num{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -82,7 +82,7 @@ h3.grp{font-size:1.08rem;margin:24px 2px 10px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .two>*{border:0;min-height:62px;border-radius:20px;background:var(--sf2);font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 10px;text-align:center;line-height:1.35}
 .two svg{width:26px;height:26px;flex:none}
-.btns{display:flex;gap:8px}.btns a{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:4px 6px;border-radius:15px;background:var(--sf2);font-weight:700;font-size:1rem}.btns svg{width:21px;height:21px;flex:none}.btns .go{background:var(--call);color:var(--dark)}.go svg{fill:currentColor;stroke:none}
+.btns{display:flex;gap:8px}.btns a{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:4px 6px;border-radius:15px;background:var(--sf2);font-weight:700;font-size:1rem}.btns svg{width:21px;height:21px;flex:none}.btns .go{background:var(--tel);color:var(--telink)}.go svg{fill:currentColor;stroke:none}
 .nonum{background:var(--sf2);border-radius:20px;padding:16px;font-weight:700}.nonum small{display:block;font-weight:400;font-size:.92rem}
 .row{display:flex;gap:14px;align-items:flex-start;background:var(--sf);border:1.5px solid var(--line);border-radius:22px;padding:14px;margin-top:12px}
 .row>svg{width:32px;height:32px;color:var(--or);flex:none;margin-top:2px}
@@ -126,7 +126,7 @@ window.SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSqDImTt_qpm
 </script>
 <script>
 // نسخة احتياطية من الشيت. المعلومات الجديدة تجي من الشيت نفسه.
-window.SNAPSHOT_DATE='2026-12-30';
+window.SNAPSHOT_DATE='2026-12-30b';
 window.SNAPSHOT="الاسم,القسم,الهاتف,رقم ثاني,واتساب,المكان,الدوام,المسؤول,شنو عدهم,الشهادة\n\
 عيادة المنار للأشعة,سونار وأشعة,,,,,,,الأشعة,\n\
 د. أحمد لطيف أمين,\"طب عام وأسرة, سونار وأشعة, أطفال, باطنية وقلب\",07718125142,,,,,,أشعة وسونار - أطفال وحديثي الولادة - باطنية - فحص بجهاز السونار,M.B.Ch.B GP Radiology، طبيب ممارس\n\
@@ -136,7 +136,7 @@ window.SNAPSHOT="الاسم,القسم,الهاتف,رقم ثاني,واتساب
 د. حذيفة نصيف جاسم,أسنان,07763069624,,,,,,زراعة الأسنان - تقويم الأسنان - حشوات ضوئية تجميلية - تركيب أسنان - قلع - حشوات جذور - معالجة أسنان الأطفال - تبييض الأسنان بالليزر,\n\
 د. حسام محمد رفيق,أطفال,07717014957,,,,,,,دكتوراه في اختصاص طب الأطفال وحديثي الولادة، M.B.Ch.B، E.I.B.N.S\n\
 د. دعاء أحمد العزاوي,أسنان,07763295079,,,,,,قلع - حشوات ضوئية - حشوات جذور - تنظيف الأسنان - رعاية أسنان الأطفال - تعويض وتغليف الأسنان,بكالوريوس طب وجراحة الفم والأسنان / جامعة تكريت\n\
-د. رافد ثائر حبيب الجبوري,باطنية وقلب,,,,,,,الأمراض الباطنية والقلبية والصدرية والضغط والسكري وأمراض الكلى - فحص القلب بجهاز الإيكو,البورد (الدكتوراه) في الطب الباطني، M.B.ch.B F.C.M.S، زميل المجلس العراقي للاختصاصات الطبية\n\
+د. رافد ثائر حبيب الجبوري,باطنية وقلب,07711252641,,,,,,الأمراض الباطنية والقلبية والصدرية والضغط والسكري وأمراض الكلى - فحص القلب بجهاز الإيكو,البورد (الدكتوراه) في الطب الباطني، M.B.ch.B F.C.M.S، زميل المجلس العراقي للاختصاصات الطبية\n\
 د. رسل ثامر حسين,أسنان,07748048916,,,,,,حشوات جذور - حشوات تجميلية - تبييض الأسنان - تركيب الأسنان الثابتة - قلع,الجامعة المستنصرية\n\
 د. رسل حسن خلف,أسنان,07756623760,,,,,,قلع - حشوات ضوئية - جسور ثابتة ومتحركة - تنظيف الأسنان - تبييض الأسنان بالليزر - فلر - بوتكس,B.D.S بكالوريوس طب وجراحة الفم والأسنان\n\
 د. سراب عدنان وسين,\"نسائية وحوامل, سونار وأشعة\",,,,,,,نسائية - توليد - رعاية حوامل - عقم - فحص بالسونار,الدكتورة الاختصاص\n\
